@@ -34,3 +34,20 @@ ref = (nearly_new.groupby(spec)["price"]
 ref = ref[ref["n_new"] >= 5]          # need at least 5 nearly-new cars 
 print(len(ref), "spec groups have a reliable nearly-new price") 
 ref.sort_values("new_price") 
+
+# To determine how much value a car keeps as it ages, we can compare the price of used cars (age 2+) to the median price of nearly-new cars of the same spec. We will calculate the retention ratio and visualize it.
+
+used = df[df["age"] >= 2].merge(ref, on=spec, how="inner") 
+used = used[used["fuelType"] != "Hybrid"].reset_index(drop=True) 
+used["retention"] = used["price"] / used["new_price"] 
+ 
+print(len(used), "used cars (age 2+) have a nearly-new reference price") 
+print((df["age"] >= 2).sum() - len(used), "used cars dropped (no reference price, or hybrid)") 
+print(used["retention"].describe().round(2)) 
+ 
+curve = used.groupby("age")["retention"].median() 
+curve.plot(marker="o") 
+plt.xlabel("Age (years)") 
+plt.ylabel("Share of nearly-new price kept (median)") 
+plt.title("How much value a car keeps, by age") 
+plt.show() 
