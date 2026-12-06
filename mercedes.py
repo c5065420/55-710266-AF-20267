@@ -51,3 +51,15 @@ plt.xlabel("Age (years)")
 plt.ylabel("Share of nearly-new price kept (median)") 
 plt.title("How much value a car keeps, by age") 
 plt.show() 
+
+#using classifier turn the retention ratio into a binary classification problem: cars that retain more than 50% of their nearly-new price are considered "good value" (1), while those that retain less than 50% are considered "poor value" (0). We can then use a classifier to predict whether a car will be good or poor value based on its features.
+
+used["age_band"] = used["age"].clip(upper=8)      # ages 8+ are few, so pool them 
+typical = used.groupby("age_band")["retention"].transform("median") 
+used["keeps_value"] = (used["retention"] > typical).astype(int) 
+ 
+print(used["keeps_value"].value_counts()) 
+used["keeps_value"].value_counts().plot(kind="bar") 
+plt.xticks([0, 1], ["0 = loses value fast", "1 = keeps value well"], rotation=0) 
+plt.title("Class balance") 
+plt.show() 
