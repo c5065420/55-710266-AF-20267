@@ -19,3 +19,18 @@ df.hist(bins=25, figsize=(10, 8))
 plt.tight_layout() 
 plt.show() 
 print(df["age"].value_counts().sort_index()) 
+
+#The nearly-new Median Mercedes-Benz C-Class and E-Class models are the most common, with a median age of 3 years. The distribution of ages is skewed towards newer models, with a significant number of vehicles being less than 5 years old.
+
+# 2.0 and 2.1 litre (also 1.5/1.6 and 2.9/3.0) are the same engine tier 
+# from different generations, so round engine size to the nearest half litre 
+df["engine_tier"] = (df["engineSize"] * 2).round() / 2 
+spec = ["model_class", "engine_tier", "fuelType"] 
+ 
+nearly_new = df[df["age"] <= 1] 
+ref = (nearly_new.groupby(spec)["price"] 
+       .agg(new_price="median", n_new="size") 
+       .reset_index()) 
+ref = ref[ref["n_new"] >= 5]          # need at least 5 nearly-new cars 
+print(len(ref), "spec groups have a reliable nearly-new price") 
+ref.sort_values("new_price") 
