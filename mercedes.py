@@ -14,3 +14,8 @@ df["age"] = 2020 - df["year"]
 df["model_class"] = df["model"].str[0]            
 df = df.reset_index(drop=True) 
 print(df.shape) 
+
+df.hist(bins=25, figsize=(10, 8)) 
+plt.tight_layout() 
+plt.show() 
+print(df["age"].value_counts().sort_index()) 
