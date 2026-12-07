@@ -75,3 +75,16 @@ X = pd.get_dummies(used[features],
 y = used["keeps_value"] 
 print(X.shape) 
 print(X.columns.tolist()) 
+
+
+
+# Reserve 30% of the cars as unseen test data so the model can be fairly evaluated after training.
+from sklearn.model_selection import train_test_split 
+ 
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, 
+                                                    stratify=y, 
+                                                    random_state=13) 
+print(X_train.shape, X_test.shape) 
+print(y_train.mean().round(3), y_test.mean().round(3)) 
+
+
