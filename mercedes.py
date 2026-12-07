@@ -96,3 +96,16 @@ from sklearn.metrics import accuracy_score
 dummy = DummyClassifier(strategy="most_frequent") 
 dummy.fit(X_train, y_train) 
 print("baseline accuracy:", round(accuracy_score(y_test, dummy.predict(X_test)), 3))
+
+
+
+# This is the first real model, using the same settings as the XAI lab. A decision tree is easy to interpret, making it a good starting point. 
+from sklearn.tree import DecisionTreeClassifier, plot_tree 
+from sklearn.metrics import classification_report 
+ 
+class_names = ["Loses value fast", "Keeps value well"]   # order = label 0, then 1 
+ 
+dt_clf = DecisionTreeClassifier(max_depth=5, min_samples_leaf=2, random_state=42) 
+dt_clf.fit(X_train, y_train) 
+y_pred = dt_clf.predict(X_test) 
+print(classification_report(y_test, y_pred, target_names=class_names)) 
