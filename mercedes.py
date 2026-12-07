@@ -88,3 +88,11 @@ print(X_train.shape, X_test.shape)
 print(y_train.mean().round(3), y_test.mean().round(3)) 
 
 
+
+# The DummyClassifier baseline to beat 
+from sklearn.dummy import DummyClassifier 
+from sklearn.metrics import accuracy_score 
+ 
+dummy = DummyClassifier(strategy="most_frequent") 
+dummy.fit(X_train, y_train) 
+print("baseline accuracy:", round(accuracy_score(y_test, dummy.predict(X_test)), 3))
