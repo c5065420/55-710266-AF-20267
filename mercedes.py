@@ -109,3 +109,11 @@ dt_clf = DecisionTreeClassifier(max_depth=5, min_samples_leaf=2, random_state=42
 dt_clf.fit(X_train, y_train) 
 y_pred = dt_clf.predict(X_test) 
 print(classification_report(y_test, y_pred, target_names=class_names)) 
+
+
+
+# Show how the model makes decisions. This interpretable by design view is a core part of the XAI lab. 
+fig = plt.figure(figsize=(25, 12)) 
+_ = plot_tree(dt_clf, feature_names=list(X_train.columns), 
+              class_names=class_names, filled=True, max_depth=2, fontsize=12) 
+plt.show() 
