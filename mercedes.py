@@ -117,3 +117,19 @@ fig = plt.figure(figsize=(25, 12))
 _ = plot_tree(dt_clf, feature_names=list(X_train.columns), 
               class_names=class_names, filled=True, max_depth=2, fontsize=12) 
 plt.show() 
+
+
+
+# Try two stronger models from the XAI lab that combine many decision trees.
+from xgboost import XGBClassifier 
+from sklearn.ensemble import RandomForestClassifier 
+ 
+xgb_clf = XGBClassifier(random_state=42) 
+xgb_clf.fit(X_train, y_train) 
+ 
+rf_clf = RandomForestClassifier(max_features=2, n_estimators=100, random_state=42) 
+rf_clf.fit(X_train, y_train) 
+ 
+for name, model in [("XGBoost", xgb_clf), ("Random forest", rf_clf)]: 
+    print(name) 
+    print(classification_report(y_test, model.predict(X_test), target_names=class_names)) 
