@@ -63,3 +63,15 @@ used["keeps_value"].value_counts().plot(kind="bar")
 plt.xticks([0, 1], ["0 = loses value fast", "1 = keeps value well"], rotation=0) 
 plt.title("Class balance") 
 plt.show() 
+
+
+# To decide what the model is allowed to see, to prevent leakage.
+features = ["age", "mileage", "engineSize", "mpg", "tax", 
+            "model_class", "fuelType", "transmission"] 
+ 
+X = pd.get_dummies(used[features], 
+                   columns=["model_class", "fuelType", "transmission"], 
+                   dtype=int) 
+y = used["keeps_value"] 
+print(X.shape) 
+print(X.columns.tolist()) 
