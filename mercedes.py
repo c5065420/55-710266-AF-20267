@@ -3,6 +3,8 @@ import numpy as np
 import matplotlib.pyplot as plt 
 from pathlib import Path
 
+#Load the scraped Mercedes-Benz data from a CSV file, clean it, and prepare it for analysis. 
+# The dataset contains information about various Mercedes-Benz models, including their age, engine size, fuel type, and price.
 csv_path = Path(__file__).resolve().with_name("merc.csv")
 df = pd.read_csv(csv_path)
 df["model"] = df["model"].str.strip()             
@@ -10,11 +12,12 @@ df = df[df["model"].isin(["C Class", "E Class"])].copy()
 df = df.drop_duplicates() 
 df = df[df["engineSize"] > 0] 
 df = df[df["fuelType"] != "Other"] 
-df["age"] = 2020 - df["year"]                     
-df["model_class"] = df["model"].str[0]            
+df["age"] = 2020 - df["year"]               # listings scraped in 2020         
+df["model_class"] = df["model"].str[0]      # "C" or "E"      
 df = df.reset_index(drop=True) 
 print(df.shape) 
 
+#histogram of the age distribution of the cars in the dataset
 df.hist(bins=25, figsize=(10, 8)) 
 plt.tight_layout() 
 plt.show() 
