@@ -166,3 +166,18 @@ ConfusionMatrixDisplay.from_estimator(xgb_clf, X_test, y_test,
                                       display_labels=class_names, cmap="Blues") 
 plt.title("XGBoost on the test set") 
 plt.show() 
+
+depths = range(1, 16) 
+train_acc, cv_acc = [], [] 
+for d in depths: 
+    tree = DecisionTreeClassifier(max_depth=d, min_samples_leaf=2, random_state=42) 
+    tree.fit(X_train, y_train) 
+    train_acc.append(accuracy_score(y_train, tree.predict(X_train))) 
+    cv_acc.append(cross_val_score(tree, X_train, y_train, cv=cv).mean()) 
+ 
+plt.plot(depths, train_acc, marker="o", label="training data") 
+plt.plot(depths, cv_acc, marker="o", label="cross-validation (unseen folds)") 
+plt.xlabel("max_depth"); plt.ylabel("accuracy"); plt.legend() 
+plt.title("Deeper trees: better on training data, not on new data") 
+plt.show() 
+print("best depth by CV:", list(depths)[int(np.argmax(cv_acc))], "CV accuracy", round(max(cv_acc), 3)) 
