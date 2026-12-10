@@ -136,3 +136,23 @@ rf_clf.fit(X_train, y_train)
 for name, model in [("XGBoost", xgb_clf), ("Random forest", rf_clf)]: 
     print(name) 
     print(classification_report(y_test, model.predict(X_test), target_names=class_names)) 
+
+
+# To split the training data into 5 parts. Train on 4, test on the fifth, and repeat 5 times so each part is tested once. Then average the 5 scores.
+
+from sklearn.model_selection import cross_val_score, StratifiedKFold 
+from sklearn.metrics import f1_score 
+ 
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42) 
+rows = [] 
+for name, model in [("Baseline", dummy), ("Decision tree", dt_clf), 
+                    ("XGBoost", xgb_clf), ("Random forest", rf_clf)]: 
+    cv_acc = cross_val_score(model, X_train, y_train, cv=cv, scoring="accuracy") 
+    rows.append({"model": name, 
+                 "train accuracy": accuracy_score(y_train, model.predict(X_train)), 
+                 "CV accuracy": cv_acc.mean(), 
+                 "CV spread (sd)": cv_acc.std(), 
+                 "test accuracy": accuracy_score(y_test, model.predict(X_test)), 
+                 "test F1": f1_score(y_test, model.predict(X_test))}) 
+results = pd.DataFrame(rows).round(3) 
+results 
