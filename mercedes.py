@@ -156,3 +156,13 @@ for name, model in [("Baseline", dummy), ("Decision tree", dt_clf),
                  "test F1": f1_score(y_test, model.predict(X_test))}) 
 results = pd.DataFrame(rows).round(3) 
 results 
+
+
+# Show the confusion matrix for the XGBoost model on the test set. This is a common way to visualize how well a classification model is performing, showing the counts of true positives, true negatives, false positives, and false negatives.
+
+from sklearn.metrics import ConfusionMatrixDisplay 
+ 
+ConfusionMatrixDisplay.from_estimator(xgb_clf, X_test, y_test, 
+                                      display_labels=class_names, cmap="Blues") 
+plt.title("XGBoost on the test set") 
+plt.show() 
