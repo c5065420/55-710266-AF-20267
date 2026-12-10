@@ -167,6 +167,7 @@ ConfusionMatrixDisplay.from_estimator(xgb_clf, X_test, y_test,
 plt.title("XGBoost on the test set") 
 plt.show() 
 
+#show that the model has learned general patterns, not memorised the training cars
 depths = range(1, 16) 
 train_acc, cv_acc = [], [] 
 for d in depths: 
@@ -181,3 +182,13 @@ plt.xlabel("max_depth"); plt.ylabel("accuracy"); plt.legend()
 plt.title("Deeper trees: better on training data, not on new data") 
 plt.show() 
 print("best depth by CV:", list(depths)[int(np.argmax(cv_acc))], "CV accuracy", round(max(cv_acc), 3)) 
+
+#prove that the features in B1 are honest, by showing what happens when the answer is let in.
+X_leaky = X.copy() 
+X_leaky["price"] = used["price"] 
+X_leaky["new_price"] = used["new_price"] 
+Xl_train, Xl_test = X_leaky.loc[X_train.index], X_leaky.loc[X_test.index] 
+ 
+leaky = XGBClassifier(random_state=42).fit(Xl_train, y_train) 
+print("honest features :", round(accuracy_score(y_test, xgb_clf.predict(X_test)), 3)) 
+print("with price added:", round(accuracy_score(y_test, leaky.predict(Xl_test)), 3)) 
