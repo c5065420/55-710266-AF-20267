@@ -208,3 +208,11 @@ print("true label:", class_names[y_test.iloc[i]],
       "| predicted:", class_names[xgb_clf.predict(X_test.iloc[[i]])[0]]) 
 shap.force_plot(explainer.expected_value, shap_values[i, :], X_test.iloc[i, :], 
                 matplotlib=True) 
+
+# make sure the model's story matches the raw data, and turn it into business advice.
+for col in ["fuelType", "transmission", "model_class"]: 
+    print(used.groupby(col)["keeps_value"].agg(["mean", "size"]).round(2), "\n") 
+ 
+used["mileage_band"] = pd.qcut(used["mileage"], 4, 
+                               labels=["lowest 25%", "2nd", "3rd", "highest 25%"]) 
+print(used.groupby("mileage_band", observed=True)["keeps_value"].mean().round(2)) 
