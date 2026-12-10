@@ -192,3 +192,11 @@ Xl_train, Xl_test = X_leaky.loc[X_train.index], X_leaky.loc[X_test.index]
 leaky = XGBClassifier(random_state=42).fit(Xl_train, y_train) 
 print("honest features :", round(accuracy_score(y_test, xgb_clf.predict(X_test)), 3)) 
 print("with price added:", round(accuracy_score(y_test, leaky.predict(Xl_test)), 3)) 
+
+
+# To Find which features matter most overall and show whether they increase or decrease value.
+import shap 
+ 
+explainer = shap.TreeExplainer(xgb_clf) 
+shap_values = explainer.shap_values(X_test) 
+shap.summary_plot(shap_values, X_test) 
