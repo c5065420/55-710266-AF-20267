@@ -200,3 +200,11 @@ import shap
 explainer = shap.TreeExplainer(xgb_clf) 
 shap_values = explainer.shap_values(X_test) 
 shap.summary_plot(shap_values, X_test) 
+
+# To show how the model makes a decision for a single car, we can use SHAP force plots. These plots visualize the contribution of each feature to the model's prediction for that specific instance.
+i = 0                                   # try other rows too 
+print(X_test.iloc[i]) 
+print("true label:", class_names[y_test.iloc[i]], 
+      "| predicted:", class_names[xgb_clf.predict(X_test.iloc[[i]])[0]]) 
+shap.force_plot(explainer.expected_value, shap_values[i, :], X_test.iloc[i, :], 
+                matplotlib=True) 
