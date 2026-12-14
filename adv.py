@@ -41,7 +41,25 @@ print(len(Xp_train), "training cars,", len(Xp_test), "test cars")
 print("test RMSE: £", round(np.sqrt(np.mean((yp_test - pred) ** 2)))) 
 print("test R²:", round(price_model.score(Xp_test, yp_test), 3)) 
 
-# Analyze errors on the test cars
+# Analyze errors on the test cars, The model is usually close (half the cars within about 5%), but a few are far off, so one number alone can mislead.
 print("\n--- 3. Errors on the test cars ---") 
-error = (yp_test - pred).abs() / pred      # how far off, as a share of the estimate 
+error = (yp_test - pred).abs() / pred    
 print(error.describe().round(3)) 
+
+
+# Target: 90% Across 100 random checks on unseen test cars, the estimated price range contained the actual price 90.0% of the time on average.
+print("\n--- 4. 90% error size and fair check ---") 
+older = Xp_test["age"] >= 6                # cars 6 or more years old 
+coverage, older_coverage = [], [] 
+for seed in range(100):                    # 100 different random halves 
+    half_a, half_b = train_test_split(error, test_size=0.5, random_state=seed) 
+    q = half_a.quantile(0.90)              # 90% error size from half A 
+    coverage.append((half_b <= q).mean())  # share of half B inside the range 
+    older_coverage.append((half_b[older[half_b.index]] <= q).mean()) 
+ 
+print(f"average coverage on half B: {np.mean(coverage):.1%}") 
+print(f"lowest {min(coverage):.1%}, highest {max(coverage):.1%}") 
+print(f"cars 6+ years old: {np.mean(older_coverage):.1%} ({older.sum()} test cars)") 
+ 
+q_all = error.quantile(0.90)               # the 90% error size from all test cars 
+print(f"90% error size from all {len(error)} test cars: ±{q_all:.1%}")
