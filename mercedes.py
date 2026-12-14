@@ -216,3 +216,6 @@ for col in ["fuelType", "transmission", "model_class"]:
 used["mileage_band"] = pd.qcut(used["mileage"], 4, 
                                labels=["lowest 25%", "2nd", "3rd", "highest 25%"]) 
 print(used.groupby("mileage_band", observed=True)["keeps_value"].mean().round(2)) 
+
+
+

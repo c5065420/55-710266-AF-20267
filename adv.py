@@ -40,3 +40,8 @@ pred = price_model.predict(Xp_test)
 print(len(Xp_train), "training cars,", len(Xp_test), "test cars") 
 print("test RMSE: £", round(np.sqrt(np.mean((yp_test - pred) ** 2)))) 
 print("test R²:", round(price_model.score(Xp_test, yp_test), 3)) 
+
+# Analyze errors on the test cars
+print("\n--- 3. Errors on the test cars ---") 
+error = (yp_test - pred).abs() / pred      # how far off, as a share of the estimate 
+print(error.describe().round(3)) 
