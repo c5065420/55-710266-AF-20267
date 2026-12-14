@@ -79,3 +79,16 @@ ax.set_ylabel("price (£)")
 ax.set_title(f"90% price range for 10 unseen cars (average coverage: {np.mean(coverage):.1%})") 
 ax.legend() 
 plt.show() 
+
+#This shows how the range answers the question: "How much could the price be off by?" 
+# The answer is: "90% of the time, the real price will be within ±{q_all:.1%} of the estimate."
+print("\n--- 6. One example car ---") 
+like = df[(df["model_class"] == "C") & (df["fuelType"] == "Diesel") & (df["engineSize"] == 2.0)] 
+car = pd.DataFrame([{"age": 3, "mileage": 30_000, "engineSize": 2.0, 
+                     "mpg": like["mpg"].median(), "tax": like["tax"].median(), 
+                     "model_class": "C", "fuelType": "Diesel", "transmission": "Semi-Auto"}]) 
+car = pd.get_dummies(car, columns=["model_class", "fuelType", "transmission"], dtype=int) 
+car = car.reindex(columns=Xp.columns, fill_value=0)     # same columns as the training data 
+ 
+estimate = price_model.predict(car)[0] 
+print(f"estimate £{estimate:,.0f}, 90% range £{estimate * (1 - q_all):,.0f} to £{estimate * (1 + q_all):,.0f}") 
