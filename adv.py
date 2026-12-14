@@ -63,3 +63,19 @@ print(f"cars 6+ years old: {np.mean(older_coverage):.1%} ({older.sum()} test car
  
 q_all = error.quantile(0.90)               # the 90% error size from all test cars 
 print(f"90% error size from all {len(error)} test cars: ±{q_all:.1%}")
+
+
+# Each real price sits inside its range; dearer cars get wider ranges because the range is a percentage.
+print("\n--- 5. Chart ---") 
+ex = np.arange(10)                         # the first 10 test cars 
+low, high = pred[ex] * (1 - q_all), pred[ex] * (1 + q_all) 
+ 
+fig, ax = plt.subplots(figsize=(9, 4)) 
+ax.errorbar(ex, pred[ex], yerr=[pred[ex] - low, high - pred[ex]], 
+            fmt="o", capsize=5, label="estimate with 90% range") 
+ax.scatter(ex, yp_test.iloc[ex], color="red", marker="x", s=60, zorder=3, label="real price") 
+ax.set_xlabel("test car (never seen by the model)") 
+ax.set_ylabel("price (£)") 
+ax.set_title(f"90% price range for 10 unseen cars (average coverage: {np.mean(coverage):.1%})") 
+ax.legend() 
+plt.show() 
